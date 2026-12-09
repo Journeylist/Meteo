@@ -17,6 +17,8 @@ fetch(url)
     afficheToday(data.current)
 //    change le back du body
     afficheBack(data.current.weather_code)
+// affiche le carousel
+    afficheDaily(data.daily)
 })
 
 // ROLE : affiche le temp qu'il fait aujourd'hui
@@ -73,26 +75,34 @@ function weatherAnalysis(code){
 	}
 }
 
+//role : recuperer les info de l'api et les interpoler dans notre template
+//parametre : daily qui correspont au temp de la semaine
+//return : aucun
 
-        // le parametre url est l'adresse de l'api , fournie dans la documentation de l'api
-// le parametre options est facultatif
-//fetch(url,options)
-//.then(rep=> {
-		// pour info mais ce n'est pas important : l'api répond un objet RESPONSE et javascript le transforme en un format d'objet lisible et exploitable, celui que l'on connait "clé" : "valeur"
-//		return rep.json()
-//)}
-//.then(data=>{
-//		// ici j'ai access a la donnée envoyée par l'api 
-//		// on peut deja l'afficher en console pour regarder cet objet !
-//		console.log(data)
-//)}
+function afficheDaily(daily) {
+    // daily est un objet avec des clé temp_2m_max, weather_code et time il faut a chaque fois que je prenne la meme position dans les tableau pour afficher les petites cartes de demain apres dm1 etc...
+    let div = document.querySelector(".carousel-daily-container")
+    //pour chaque element des tableaux:
+    for(let i=0; i<=6; i++){
+        //je reconstruit le bout de template
+        //je l'injecte dans la div
+        let template =`<div class="dayly-weather">
+                    <h4>$daily.time[i]}</h4>
+                    <div class="minipicto minipicto-${weatherAnalysis(daily.weather_code[i])}"></div>
+                    <h3 class="tmax">${daily.temperature_2m_max[i]}°C</h3>
+                    <h3 class="tmin">${daily.temperature_2m_min[i]}°C</h3>  
+                </div>`
+                // j'affiche chaque petite carte dans la bonne div
+                div.innerHTML += template
+    }
 
-
-//navigator.geolocation.getCurrentPosition((position) => {
-//  const coords = position.coords;
-//
-//  const json = coords.toJSON();
-//  console.log(json); // A plain object
-//  console.log(typeof json); // "object"
-//  console.log(json.latitude); // Same value as coords.latitude
-//});
+}
+/*
+<div class="dayly-weather">
+                    <h4></h4>
+                    <div class="minipicto minipicto-sun"></div>
+                    <h3 class="tmax">24°C</h3>
+                    <h3 class="tmin">14°C</h3>  
+                </div>
+}
+                */
